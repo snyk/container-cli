@@ -9,7 +9,12 @@ orbs:
 go_image: &go_image
   resource_class: medium
   docker:
-    - image: cimg/go:1.26.8
+    - image: cimg/go:1.26.11
+
+go_latest_image: &go_latest_image
+  resource_class: medium
+  docker:
+    - image: cimg/go:1.27.4
 
 node_image: &node_image
   resource_class: small
@@ -55,6 +60,14 @@ jobs:
       - store_artifacts:
           path: ./coverage/
 
+  unit_test_go_latest:
+    <<: *go_latest_image
+    steps:
+      - checkout
+      - run:
+          name: run unit tests on the latest stable Go
+          command: make test
+
   license_check:
     <<: *go_image
     steps:
@@ -85,6 +98,9 @@ workflows:
           <<: *branch_exclude_main
       - unit_test:
           name: Unit Tests + Coverage
+          <<: *branch_exclude_main
+      - unit_test_go_latest:
+          name: Unit Tests (Go 1.27)
           <<: *branch_exclude_main
       - prodsec/secrets-scan:
           name: Secrets scan
