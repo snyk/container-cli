@@ -9,12 +9,12 @@ orbs:
 go_image: &go_image
   resource_class: medium
   docker:
-    - image: cimg/go:1.26.11
+    - image: cimg/go:1.26.12
 
 go_latest_image: &go_latest_image
   resource_class: medium
   docker:
-    - image: cimg/go:1.27.4
+    - image: cimg/go:1.27.5
 
 node_image: &node_image
   resource_class: small
