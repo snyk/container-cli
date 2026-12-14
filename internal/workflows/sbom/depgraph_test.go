@@ -31,7 +31,12 @@ func Test_DepGraphMetadata_GivenImageName_ShouldReturnNameAndVersion(t *testing.
 	}{
 		{name: "name only", image: "alpine", wantName: "alpine", wantVersion: ""},
 		{name: "name and tag", image: "alpine:3.17.0", wantName: "alpine", wantVersion: "3.17.0"},
-		{name: "registry, path and tag", image: "registry.example.com:5000/team/app:v1", wantName: "registry.example.com:5000/team/app", wantVersion: "v1"},
+		{
+			name:        "registry, path and tag",
+			image:       "registry.example.com:5000/team/app:v1",
+			wantName:    "registry.example.com:5000/team/app",
+			wantVersion: "v1",
+		},
 		{name: "name and digest", image: "alpine@" + digest, wantName: "alpine", wantVersion: digest},
 		{name: "name, tag and digest", image: "alpine:3.17.0@" + digest, wantName: "alpine", wantVersion: digest},
 	}
