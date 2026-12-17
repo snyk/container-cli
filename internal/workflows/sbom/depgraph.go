@@ -18,14 +18,14 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/docker/distribution/reference"
+	"github.com/distribution/reference"
 	"github.com/opencontainers/go-digest"
 	"github.com/snyk/go-application-framework/pkg/workflow"
 )
 
 func depGraphMetadata(imgName string) (name, version string, err error) {
 	// Archive inputs (docker-archive:, oci-archive:, kaniko-archive:, *.tar) cannot be
-	// parsed by the Docker distribution reference library. Handle them separately.
+	// parsed by the reference library. Handle them separately.
 	if isArchiveInput(imgName) {
 		name, version = archiveMetadata(imgName)
 		return name, version, nil

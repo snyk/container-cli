@@ -3,7 +3,7 @@ module github.com/snyk/container-cli
 go 1.26.8
 
 require (
-	github.com/docker/distribution v2.8.2+incompatible
+	github.com/distribution/reference v0.6.0
 	github.com/golang/mock v1.6.0
 	github.com/opencontainers/go-digest v1.0.0
 	github.com/rs/zerolog v1.30.0
